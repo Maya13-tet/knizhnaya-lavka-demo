@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow" data-publish>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Переплёт – книжная лавка: книги с доставкой по России</title>
+  <meta name="description" content="Книжная лавка «Переплёт»: классика, фантастика, детективы и детские книги в твёрдой обложке. Собирайте стопку и заказывайте доставку по России за 2–4 дня.">
+  <meta name="theme-color" content="#F1EBDD">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316171A'/%3E%3Crect x='8' y='6' width='5' height='20' rx='1.5' fill='%23F2C14E'/%3E%3Crect x='15' y='9' width='5' height='17' rx='1.5' fill='%232C49E8'/%3E%3Crect x='22' y='7' width='5' height='19' rx='1.5' fill='%23F1EBDD'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,600;1,7..72,500;1,7..72,600&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-row">
+      <a class="logo" href="#top" aria-label="Переплёт – на главную">
+        <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="4" y="5" width="6" height="22" rx="1.6" fill="#16171A"/>
+          <rect x="13" y="8" width="6" height="19" rx="1.6" fill="#2C49E8"/>
+          <rect x="22" y="6" width="6" height="21" rx="1.6" fill="#B33A2C"/>
+        </svg>
+        <span class="logo__text">Переплёт<span class="logo__sub">книжная лавка</span></span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#catalog">Полка</a>
+        <a href="#delivery">Доставка</a>
+        <a href="#footer">Контакты</a>
+      </nav>
+      <button class="cart-btn" id="cartOpen" type="button" aria-label="Открыть стопку">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h2.2l1.6 2.4h10.4l-1.9 7.2a1.6 1.6 0 0 1-1.5 1.2H9.1a1.6 1.6 0 0 1-1.5-1.2L5.4 5.6 5 4.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7.6 7.2h11.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9.6" cy="19.4" r="1.5" fill="currentColor"/><circle cx="16.6" cy="19.4" r="1.5" fill="currentColor"/></svg>
+        <span>Стопка</span>
+        <span class="cart-btn__count" id="cartCount" hidden>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="demo-for" id="demoFor">
+            <img class="demo-for__ava" id="demoForImg" src="assets/zakazchik.jpg" alt="" width="40" height="40">
+            <span id="demoForText">Демо для Виктора · по заказу «Сайт с книгами на WordPress (или другие cms)»</span>
+          </div>
+          <p class="hero-kicker">Книжная лавка «Переплёт»</p>
+          <h1>Книги для себя и в подарок – с доставкой по России</h1>
+          <p class="hero-lead">Классика, фантастика, детективы и детские книги в твёрдой обложке. Собирайте стопку в один клик – упакуем в крафт и привезём за 2–4 дня.</p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#catalog">Выбрать книгу</a>
+            <a class="link-arrow" href="#delivery">Как мы доставляем</a>
+          </div>
+          <ul class="hero-notes">
+            <li>Оплата при получении</li>
+            <li>Возврат 14 дней</li>
+          </ul>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="cover cover--orwell ha ha-left">
+            <span class="cover__author">Дж. Оруэлл</span>
+            <span class="cover__title">1984</span>
+            <span class="cover__mark">Переплёт</span>
+          </div>
+          <div class="cover cover--master ha ha-main">
+            <span class="cover__author">Михаил Булгаков</span>
+            <span class="cover__title">Мастер и Маргарита</span>
+            <span class="cover__mark">Переплёт</span>
+          </div>
+          <div class="cover cover--picnic ha ha-right">
+            <span class="cover__author">А. и Б. Стругацкие</span>
+            <span class="cover__title">Пикник на обочине</span>
+            <span class="cover__mark">Переплёт</span>
+          </div>
+          <div class="hero-tag"><strong>Хит недели</strong><span>«Мастер и Маргарита» · 890 ₽</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog" id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <h2>Полка</h2>
+          <p class="section-note" id="shelfNote">8 книг в наличии · твёрдая обложка</p>
+        </div>
+        <div class="filters" role="group" aria-label="Жанры книг">
+          <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">Все</button>
+          <button class="chip" type="button" data-filter="classic" aria-pressed="false">Классика</button>
+          <button class="chip" type="button" data-filter="scifi" aria-pressed="false">Фантастика</button>
+          <button class="chip" type="button" data-filter="detective" aria-pressed="false">Детектив</button>
+          <button class="chip" type="button" data-filter="kids" aria-pressed="false">Детям</button>
+        </div>
+        <div class="book-grid" id="bookGrid">
+
+          <article class="book-card" data-id="master" data-genre="classic" data-title="Мастер и Маргарита" data-author="Михаил Булгаков" data-price="890">
+            <div class="cover cover--master">
+              <span class="cover__author">Михаил Булгаков</span>
+              <span class="cover__title">Мастер и Маргарита</span>
+              <span class="cover__mark">Переплёт</span>
+            </div>
+            <div class="book-info">
+              <p class="book-author">Михаил Булгаков</p>
+              <h3 class="book-title">Мастер и Маргарита</h3>
+              <div class="book-buy">
+                <span class="book-price">890 ₽</span>
+                <button class="add-btn" type="button" data-add>В стопку</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="book-card" data-id="orwell" data-genre="scifi" data-title="1984" data-author="Джордж Оруэлл" data-price="640">
+            <div class="cover cover--orwell">
+              <span class="cover__author">Джордж Оруэлл</span>
+              <span class="cover__title">1984</span>
+              <span class="cover__mark">Переплёт</span>
+            </div>
+            <div class="book-info">
+              <p class="book-author">Джордж Оруэлл</p>
+              <h3 class="book-title">1984</h3>
+              <div class="book-buy">
+                <span class="book-price">640 ₽</span>
+                <button class="add-btn" type="button" data-add>В стопку</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="book-card" data-id="crime" data-genre="classic" data-title="Преступление и наказание" data-author="Фёдор Достоевский" data-price="780">
+            <div class="cover cover--crime">
+              <span class="cover__author">Фёдор Достоевский</span>
+              <span class="cover__title">Преступление и наказание</span>
+              <span class="cover__mark">Переплёт</span>
+            </div>
+            <div class="book-info">
+              <p class="book-author">Фёдор Достоевский</p>
+              <h3 class="book-title">Преступление и наказание</h3>
+              <div class="book-buy">
+                <span class="book-price">780 ₽</span>
+                <button class="add-btn" type="button" data-add>В стопку</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="book-card" data-id="chairs" data-genre="classic" data-title="Двенадцать стульев" data-author="Илья Ильф, Евгений Петров" data-price="720">
+            <div class="cover cover--chairs">
+              <span class="cover__author">И. Ильф, Е. Петров</span>
+              <span class="cover__title">Двенадцать стульев</span>
+              <span class="cover__mark">Переплёт</span>
+            </div>
+            <div class="book-info">
+              <p class="book-author">Илья Ильф, Евгений Петров</p>
+              <h3 class="book-title">Двенадцать стульев</h3>
+              <div class="book-buy">
+                <span class="book-price">720 ₽</span>
+                <button class="add-btn" type="button" data-add>В стопку</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="book-card" data-id="prince" data-genre="kids" data-title="Маленький принц" data-author="Антуан де Сент-Экзюпери" data-price="590">
+            <div class="cover cover--prince">
+              <span class="cover__author">Антуан де Сент-Экзюпери</span>
+              <span class="cover__title">Маленький принц</span>
+              <span class="cover__mark">Переплёт</span>
+            </div>
+            <div class="book-info">
+              <p class="book-author">Антуан де Сент-Экзюпери</p>
+              <h3 class="book-title">Маленький принц</h3>
+              <div class="book-buy">
+                <span class="book-price">590 ₽</span>
+                <button class="add-btn" type="button" data-add>В стопку</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="book-card" data-id="express" data-genre="detective" data-title="Убийство в «Восточном экспрессе»" data-author="Агата Кристи" data-price="610">
+            <div class="cover cover--express">
+              <span class="cover__author">Агата Кристи</span>
+              <span class="cover__title">Убийство в «Восточном экспрессе»</span>
+              <span class="cover__mark">Переплёт</span>
+            </div>
+            <div class="book-info">
+              <p class="book-author">Агата Кристи</p>
+              <h3 class="book-title">Убийство в «Восточном экспрессе»</h3>
+              <div class="book-buy">
+                <span class="book-price">610 ₽</span>
+                <button class="add-btn" type="button" data-add>В стопку</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="book-card" data-id="comrades" data-genre="classic" data-title="Три товарища" data-author="Эрих Мария Ремарк" data-price="830">
+            <div class="cover cover--comrades">
+              <span class="cover__author">Эрих Мария Ремарк</span>
+              <span class="cover__title">Три товарища</span>
+              <span class="cover__mark">Переплёт</span>
+            </div>
+            <div class="book-info">
+              <p class="book-author">Эрих Мария Ремарк</p>
+              <h3 class="book-title">Три товарища</h3>
+              <div class="book-buy">
+                <span class="book-price">830 ₽</span>
+                <button class="add-btn" type="button" data-add>В стопку</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="book-card" data-id="picnic" data-genre="scifi" data-title="Пикник на обочине" data-author="Аркадий и Борис Стругацкие" data-price="690">
+            <div class="cover cover--picnic">
+              <span class="cover__author">А. и Б. Стругацкие</span>
+              <span class="cover__title">Пикник на обочине</span>
+              <span class="cover__mark">Переплёт</span>
+            </div>
+            <div class="book-info">
+              <p class="book-author">Аркадий и Борис Стругацкие</p>
+              <h3 class="book-title">Пикник на обочине</h3>
+              <div class="book-buy">
+                <span class="book-price">690 ₽</span>
+                <button class="add-btn" type="button" data-add>В стопку</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="delivery" id="delivery">
+      <div class="container">
+        <div class="delivery-grid">
+          <div class="delivery-head">
+            <h2>Доставка, которая не заставит ждать</h2>
+            <p>Собираем заказ в день оформления. По России везём 2–4 дня, по городу – курьером на следующий день.</p>
+            <div class="perks">
+              <span>Оплата при получении</span>
+              <span>Возврат 14 дней</span>
+              <span>Открытка в подарок</span>
+            </div>
+          </div>
+          <ol class="steps">
+            <li class="step">
+              <span class="step__num">01</span>
+              <div>
+                <h3>Выбираете книги</h3>
+                <p>Нажимаете «В стопку» – заказ собирается в корзине на этой же странице.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step__num">02</span>
+              <div>
+                <h3>Упаковываем</h3>
+                <p>Крафт, пузырчатая плёнка и открытка с пожеланием, если берёте в подарок.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step__num">03</span>
+              <div>
+                <h3>Привозим</h3>
+                <p>Передаём в доставку в день заказа и присылаем трек-номер.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container">
+        <div class="cta-card">
+          <div>
+            <h2>Не знаете, что подарить?</h2>
+            <p>Подберём книгу под настроение, возраст и бюджет – и подпишем открытку от вашего имени.</p>
+          </div>
+          <a class="btn btn--dark" href="tel:+79000000000">Позвонить в лавку</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="logo__text">Переплёт<span class="logo__sub">книжная лавка</span></span>
+        <p>Классика, фантастика, детективы и книги для детей. Подбираем, упаковываем и привозим.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Покупателям</h3>
+        <a href="#catalog">Полка</a>
+        <a href="#delivery">Доставка и оплата</a>
+        <a href="#delivery">Возврат</a>
+      </div>
+      <div class="footer-col">
+        <h3>Контакты</h3>
+        <a href="tel:+79000000000">+7 900 000-00-00</a>
+        <a href="mailto:hello@perepliot.example">hello@perepliot.example</a>
+        <span>Ежедневно, 10:00–21:00</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Книжная лавка «Переплёт»</span>
+      <span>Демо-шаблон: название, книги и цены – пример для показа.</span>
+    </div>
+  </footer>
+
+  <div class="cart-layer" id="cartLayer" hidden>
+    <div class="cart-backdrop" data-close-cart></div>
+    <aside class="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" tabindex="-1">
+      <header class="cart__head">
+        <h2 id="cartTitle">Ваша стопка</h2>
+        <button class="cart__close" type="button" data-close-cart aria-label="Закрыть стопку">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+
+      <div class="cart__body" id="cartBody">
+        <div class="cart-empty" id="cartEmpty" hidden>
+          <p class="cart-empty__title">Стопка пока пустая</p>
+          <p>Выберите книгу на полке – она появится здесь.</p>
+          <button class="btn btn--primary" type="button" data-close-cart>К полке</button>
+        </div>
+        <ul class="cart-list" id="cartList"></ul>
+      </div>
+
+      <div class="cart__foot" id="cartFoot" hidden>
+        <div class="cart-total">
+          <span id="cartTotalLabel">Итого</span>
+          <strong id="cartTotal">0 ₽</strong>
+        </div>
+        <p class="cart-delivery-note">Доставка по России 2–4 дня · оплата при получении</p>
+        <button class="btn btn--primary btn--wide" id="toCheckout" type="button">Оформить заказ</button>
+      </div>
+
+      <form class="cart-form" id="orderForm" hidden novalidate>
+        <div class="cart-total">
+          <span>Итого</span>
+          <strong id="cartTotalForm">0 ₽</strong>
+        </div>
+        <label class="field">
+          <span>Как вас зовут</span>
+          <input type="text" name="name" id="orderName" autocomplete="name" placeholder="Имя" required>
+        </label>
+        <label class="field">
+          <span>Телефон</span>
+          <input type="tel" name="phone" id="orderPhone" autocomplete="tel" inputmode="tel" placeholder="+7 900 000-00-00" required>
+        </label>
+        <p class="form-error" id="formError" role="alert" hidden></p>
+        <button class="btn btn--primary btn--wide" type="submit">Отправить заявку</button>
+        <button class="cart-link" type="button" id="backToCart">← Вернуться к стопке</button>
+        <p class="demo-note">Демо-режим: заявка никуда не отправляется, данные не сохраняются.</p>
+      </form>
+
+      <div class="cart-success" id="cartSuccess" hidden>
+        <div class="cart-success__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Заявка принята!</h3>
+        <p id="successText">Спасибо! Мы перезвоним в течение 15 минут и подтвердим заказ.</p>
+        <p class="demo-note">Это демо-шаблон: заявка не отправлена.</p>
+        <button class="btn btn--primary btn--wide" type="button" id="successClose">Вернуться к полке</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="sr-only" aria-live="polite" id="liveRegion"></div>
+  <script src="app.js"></script>
+</body>
+</html>
