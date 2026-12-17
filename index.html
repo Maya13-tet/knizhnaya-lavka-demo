@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,600;1,7..72,500;1,7..72,600&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="script" href="book.js">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -94,14 +95,16 @@
         <div class="book-grid" id="bookGrid">
 
           <article class="book-card" data-id="master" data-genre="classic" data-title="Мастер и Маргарита" data-author="Михаил Булгаков" data-price="890">
-            <div class="cover cover--master">
+            <a class="book-link" href="book.html?id=master" aria-label="Открыть страницу книги">
+              <div class="cover cover--master">
               <span class="cover__author">Михаил Булгаков</span>
               <span class="cover__title">Мастер и Маргарита</span>
               <span class="cover__mark">Переплёт</span>
-            </div>
+              </div>
+            </a>
             <div class="book-info">
               <p class="book-author">Михаил Булгаков</p>
-              <h3 class="book-title">Мастер и Маргарита</h3>
+              <h3 class="book-title"><a href="book.html?id=master">Мастер и Маргарита</a></h3>
               <div class="book-buy">
                 <span class="book-price">890 ₽</span>
                 <button class="add-btn" type="button" data-add>В стопку</button>
@@ -110,14 +113,16 @@
           </article>
 
           <article class="book-card" data-id="orwell" data-genre="scifi" data-title="1984" data-author="Джордж Оруэлл" data-price="640">
-            <div class="cover cover--orwell">
+            <a class="book-link" href="book.html?id=orwell" aria-label="Открыть страницу книги">
+              <div class="cover cover--orwell">
               <span class="cover__author">Джордж Оруэлл</span>
               <span class="cover__title">1984</span>
               <span class="cover__mark">Переплёт</span>
-            </div>
+              </div>
+            </a>
             <div class="book-info">
               <p class="book-author">Джордж Оруэлл</p>
-              <h3 class="book-title">1984</h3>
+              <h3 class="book-title"><a href="book.html?id=orwell">1984</a></h3>
               <div class="book-buy">
                 <span class="book-price">640 ₽</span>
                 <button class="add-btn" type="button" data-add>В стопку</button>
@@ -126,14 +131,16 @@
           </article>
 
           <article class="book-card" data-id="crime" data-genre="classic" data-title="Преступление и наказание" data-author="Фёдор Достоевский" data-price="780">
-            <div class="cover cover--crime">
+            <a class="book-link" href="book.html?id=crime" aria-label="Открыть страницу книги">
+              <div class="cover cover--crime">
               <span class="cover__author">Фёдор Достоевский</span>
               <span class="cover__title">Преступление и наказание</span>
               <span class="cover__mark">Переплёт</span>
-            </div>
+              </div>
+            </a>
             <div class="book-info">
               <p class="book-author">Фёдор Достоевский</p>
-              <h3 class="book-title">Преступление и наказание</h3>
+              <h3 class="book-title"><a href="book.html?id=crime">Преступление и наказание</a></h3>
               <div class="book-buy">
                 <span class="book-price">780 ₽</span>
                 <button class="add-btn" type="button" data-add>В стопку</button>
@@ -142,14 +149,16 @@
           </article>
 
           <article class="book-card" data-id="chairs" data-genre="classic" data-title="Двенадцать стульев" data-author="Илья Ильф, Евгений Петров" data-price="720">
-            <div class="cover cover--chairs">
+            <a class="book-link" href="book.html?id=chairs" aria-label="Открыть страницу книги">
+              <div class="cover cover--chairs">
               <span class="cover__author">И. Ильф, Е. Петров</span>
               <span class="cover__title">Двенадцать стульев</span>
               <span class="cover__mark">Переплёт</span>
-            </div>
+              </div>
+            </a>
             <div class="book-info">
               <p class="book-author">Илья Ильф, Евгений Петров</p>
-              <h3 class="book-title">Двенадцать стульев</h3>
+              <h3 class="book-title"><a href="book.html?id=chairs">Двенадцать стульев</a></h3>
               <div class="book-buy">
                 <span class="book-price">720 ₽</span>
                 <button class="add-btn" type="button" data-add>В стопку</button>
@@ -158,14 +167,16 @@
           </article>
 
           <article class="book-card" data-id="prince" data-genre="kids" data-title="Маленький принц" data-author="Антуан де Сент-Экзюпери" data-price="590">
-            <div class="cover cover--prince">
+            <a class="book-link" href="book.html?id=prince" aria-label="Открыть страницу книги">
+              <div class="cover cover--prince">
               <span class="cover__author">Антуан де Сент-Экзюпери</span>
               <span class="cover__title">Маленький принц</span>
               <span class="cover__mark">Переплёт</span>
-            </div>
+              </div>
+            </a>
             <div class="book-info">
               <p class="book-author">Антуан де Сент-Экзюпери</p>
-              <h3 class="book-title">Маленький принц</h3>
+              <h3 class="book-title"><a href="book.html?id=prince">Маленький принц</a></h3>
               <div class="book-buy">
                 <span class="book-price">590 ₽</span>
                 <button class="add-btn" type="button" data-add>В стопку</button>
@@ -174,14 +185,16 @@
           </article>
 
           <article class="book-card" data-id="express" data-genre="detective" data-title="Убийство в «Восточном экспрессе»" data-author="Агата Кристи" data-price="610">
-            <div class="cover cover--express">
+            <a class="book-link" href="book.html?id=express" aria-label="Открыть страницу книги">
+              <div class="cover cover--express">
               <span class="cover__author">Агата Кристи</span>
               <span class="cover__title">Убийство в «Восточном экспрессе»</span>
               <span class="cover__mark">Переплёт</span>
-            </div>
+              </div>
+            </a>
             <div class="book-info">
               <p class="book-author">Агата Кристи</p>
-              <h3 class="book-title">Убийство в «Восточном экспрессе»</h3>
+              <h3 class="book-title"><a href="book.html?id=express">Убийство в «Восточном экспрессе»</a></h3>
               <div class="book-buy">
                 <span class="book-price">610 ₽</span>
                 <button class="add-btn" type="button" data-add>В стопку</button>
@@ -190,14 +203,16 @@
           </article>
 
           <article class="book-card" data-id="comrades" data-genre="classic" data-title="Три товарища" data-author="Эрих Мария Ремарк" data-price="830">
-            <div class="cover cover--comrades">
+            <a class="book-link" href="book.html?id=comrades" aria-label="Открыть страницу книги">
+              <div class="cover cover--comrades">
               <span class="cover__author">Эрих Мария Ремарк</span>
               <span class="cover__title">Три товарища</span>
               <span class="cover__mark">Переплёт</span>
-            </div>
+              </div>
+            </a>
             <div class="book-info">
               <p class="book-author">Эрих Мария Ремарк</p>
-              <h3 class="book-title">Три товарища</h3>
+              <h3 class="book-title"><a href="book.html?id=comrades">Три товарища</a></h3>
               <div class="book-buy">
                 <span class="book-price">830 ₽</span>
                 <button class="add-btn" type="button" data-add>В стопку</button>
@@ -206,14 +221,16 @@
           </article>
 
           <article class="book-card" data-id="picnic" data-genre="scifi" data-title="Пикник на обочине" data-author="Аркадий и Борис Стругацкие" data-price="690">
-            <div class="cover cover--picnic">
+            <a class="book-link" href="book.html?id=picnic" aria-label="Открыть страницу книги">
+              <div class="cover cover--picnic">
               <span class="cover__author">А. и Б. Стругацкие</span>
               <span class="cover__title">Пикник на обочине</span>
               <span class="cover__mark">Переплёт</span>
-            </div>
+              </div>
+            </a>
             <div class="book-info">
               <p class="book-author">Аркадий и Борис Стругацкие</p>
-              <h3 class="book-title">Пикник на обочине</h3>
+              <h3 class="book-title"><a href="book.html?id=picnic">Пикник на обочине</a></h3>
               <div class="book-buy">
                 <span class="book-price">690 ₽</span>
                 <button class="add-btn" type="button" data-add>В стопку</button>
@@ -286,8 +303,8 @@
       <div class="footer-col">
         <h3>Покупателям</h3>
         <a href="#catalog">Полка</a>
-        <a href="#delivery">Доставка и оплата</a>
-        <a href="#delivery">Возврат</a>
+        <a href="delivery.html">Доставка и оплата</a>
+        <a href="delivery.html#vozvrat">Возврат</a>
       </div>
       <div class="footer-col">
         <h3>Контакты</h3>

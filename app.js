@@ -56,7 +56,22 @@
 
   /* ---------- Cart state ---------- */
 
+  const STORAGE_KEY = 'pereplet-cart';
   const cart = new Map(); // id -> quantity
+  try {
+    const saved = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || '[]');
+    if (Array.isArray(saved)) {
+      saved.forEach(([id, q]) => {
+        if (cards.has(id) && Number(q) > 0) cart.set(id, Number(q));
+      });
+    }
+  } catch (e) { /* localStorage недоступен — работаем без сохранения */ }
+
+  function persist() {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(entries()));
+    } catch (e) { /* ignore */ }
+  }
 
   const layer = $('#cartLayer');
   const cartPanel = $('.cart', layer);
@@ -190,6 +205,7 @@
   function syncUI() {
     syncHeader();
     renderCart();
+    persist();
   }
 
   function addToCart(id) {
@@ -231,6 +247,8 @@
       orderForm.reset();
       clearError();
       syncHeader();
+      persist();
+      renderCart();
     }
     layer.hidden = true;
     document.body.style.overflow = '';
