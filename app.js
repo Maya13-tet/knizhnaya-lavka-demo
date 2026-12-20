@@ -128,6 +128,8 @@
         ? `Добавить ещё: ${card.dataset.title}. В стопке ${q}`
         : `В стопку: ${card.dataset.title}`);
     });
+
+    updateMoodAdd();
   }
 
   function renderCart() {
@@ -227,6 +229,94 @@
     syncUI();
     announce(`«${titleOf(id)}» убрана из стопки.`);
   }
+
+  /* ---------- Подбор по настроению ---------- */
+
+  const MOODS = {
+    laughter: { id: 'chairs', reason: 'Авантюра, погоня за бриллиантами и цитаты, которые знают наизусть.' },
+    think: { id: 'orwell', reason: 'Антиутопия, после которой хочется спорить о свободе и о том, что такое правда.' },
+    adventure: { id: 'picnic', reason: 'Зона, артефакты и золотой шар, исполняющий желания - буквально.' },
+    cozy: { id: 'prince', reason: 'Тёплая история про розу, лиса и то, что зорко одно лишь сердце.' },
+    mystery: { id: 'express', reason: 'Застрявший поезд, двенадцать пассажиров и ни одного алиби.' },
+  };
+
+  const moodButtons = $$('.mood-btn');
+  const moodResult = $('#moodResult');
+  let moodCurrent = null;
+
+  function updateMoodAdd() {
+    const btn = $('#moodAdd');
+    if (!btn || !moodCurrent) return;
+    const id = MOODS[moodCurrent].id;
+    const q = cart.get(id) || 0;
+    btn.classList.toggle('is-added', q > 0);
+    btn.textContent = q > 0 ? `В стопке · ${q}` : 'В стопку';
+    btn.setAttribute('aria-label', q > 0
+      ? `Добавить ещё: ${cards.get(id).dataset.title}. В стопке ${q}`
+      : `В стопку: ${cards.get(id).dataset.title}`);
+  }
+
+  function renderMood() {
+    if (!moodCurrent) return;
+    const card = cards.get(MOODS[moodCurrent].id);
+    moodResult.innerHTML = '';
+
+    const cover = $('.cover', card).cloneNode(true);
+    cover.setAttribute('aria-hidden', 'true');
+
+    const info = document.createElement('div');
+    info.className = 'mood-result__info';
+    const kicker = document.createElement('p');
+    kicker.className = 'mood-result__kicker';
+    kicker.textContent = 'Ваша книга';
+    const h3 = document.createElement('h3');
+    h3.className = 'mood-result__title';
+    const link = document.createElement('a');
+    link.href = `book.html?id=${card.dataset.id}`;
+    link.textContent = card.dataset.title;
+    h3.appendChild(link);
+    const author = document.createElement('p');
+    author.className = 'mood-result__author';
+    author.textContent = card.dataset.author;
+    const reason = document.createElement('p');
+    reason.className = 'mood-result__reason';
+    reason.textContent = MOODS[moodCurrent].reason;
+    info.append(kicker, h3, author, reason);
+
+    const actions = document.createElement('div');
+    actions.className = 'mood-result__actions';
+    const addBtn = document.createElement('button');
+    addBtn.type = 'button';
+    addBtn.className = 'add-btn';
+    addBtn.id = 'moodAdd';
+    addBtn.textContent = 'В стопку';
+    const open = document.createElement('a');
+    open.className = 'link-arrow';
+    open.href = `book.html?id=${card.dataset.id}`;
+    open.textContent = 'Открыть книгу';
+    actions.append(addBtn, open);
+
+    moodResult.append(cover, info, actions);
+    moodResult.hidden = false;
+    updateMoodAdd();
+    announce(`Подобрана книга: ${card.dataset.title}.`);
+  }
+
+  moodButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      moodButtons.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      moodCurrent = btn.dataset.mood;
+      renderMood();
+    });
+  });
+
+  moodResult.addEventListener('click', (e) => {
+    if (e.target.closest('#moodAdd') && moodCurrent) addToCart(MOODS[moodCurrent].id);
+  });
 
   /* ---------- Open / close drawer ---------- */
 

@@ -64,6 +64,7 @@
               <button type="button" id="qtyPlus" aria-label="Добавить одну книгу">+</button>
             </div>
             <button class="btn btn--primary" id="bookAdd" type="button">В стопку</button>
+            <button class="btn btn--ghost" id="bookLook" type="button">Полистать</button>
           </div>
           <ul class="hero-notes book-view__notes">
             <li>Доставка по России 2–4 дня</li>
@@ -165,6 +166,30 @@
         <button class="btn btn--primary btn--wide" type="button" id="successClose">Вернуться к полке</button>
       </div>
     </aside>
+  </div>
+
+  <div class="reader-layer" id="readerLayer" hidden>
+    <div class="reader-backdrop" data-close-reader></div>
+    <div class="reader" role="dialog" aria-modal="true" aria-labelledby="readerTitle" tabindex="-1">
+      <header class="reader__head">
+        <div>
+          <p class="reader__label">Полистать</p>
+          <h2 id="readerTitle">Книга</h2>
+        </div>
+        <button class="cart__close" type="button" data-close-reader aria-label="Закрыть чтение">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <div class="reader__page-wrap">
+        <article class="reader__page" id="readerPage" aria-live="polite"></article>
+      </div>
+      <footer class="reader__foot">
+        <button class="reader__nav" type="button" id="readerPrev" aria-label="Предыдущая страница">← Назад</button>
+        <span class="reader__count" id="readerCount">1 из 3</span>
+        <button class="reader__nav" type="button" id="readerNext" aria-label="Следующая страница">Вперёд →</button>
+      </footer>
+      <p class="reader__note">Демо-фрагмент для примера - не оригинальный текст книги.</p>
+    </div>
   </div>
 
   <div class="sr-only" aria-live="polite" id="liveRegion"></div>

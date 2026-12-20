@@ -76,6 +76,50 @@
   };
   const ORDER = Object.keys(BOOKS);
 
+  /* Демо-фрагменты для кнопки «Полистать» (не оригинальные тексты книг) */
+  const PAGES = {
+    master: [
+      'В час жаркого весеннего заката в Москве появился человек в сером костюме. Он не спешил и поглядывал на витрины так, будто знал: сегодня город приготовил ему встречу.',
+      'На Патриарших прудах пахло пылью и липовым цветом. Разговор о вере в Бога зашёл сам собой - и закончился странно: собеседник улыбнулся и сказал, что всё это можно проверить.',
+      'Маргарита несла в руках жёлтые цветы, и прохожие оборачивались ей вслед. Она ещё не знала, что этот вечер разделит её жизнь на «до» и «после».',
+    ],
+    orwell: [
+      'День был холодный, точно по календарю. Уинстон стоял в подъезде, прячась от ветра, который тащил клубы пыли с улицы. Он всегда старался держать спину к камерам.',
+      'В Министерстве правды пахло пылью и варёным кофе. Его работа заключалась в том, чтобы исправлять старые газеты: то, что было правдой вчера, сегодня должно было стать неправдой.',
+      'Он купил у старика из лавки старую тетрадь и чернильницу. Это была маленькая, почти детская радость - и уже от неё по спине пробегал холодок.',
+    ],
+    crime: [
+      'В начале июля, в чрезвычайно жаркое время, к старухе-процентщице поднимался молодой человек с топором под пальто. Сердце его билось так громко, что он слышал его в ушах.',
+      'Лестница была тёмной и узкой, каждая ступень скрипела. За дверью прозвучал звонок - короткий и злой, как будто старуха ждала именно его.',
+      'После всё смешалось: лестница, кровь на рукаве, шаги на улице. Он шёл, стараясь не бежать, и думал только о том, что теперь никогда уже не будет прежним.',
+    ],
+    chairs: [
+      'Умирающая мадам Петухова открыла страшную тайну: бриллианты она спрятала в одном из стульев гостиного гарнитура. Ильф и Петров не оставили никому шанса уйти от этой новости просто так.',
+      'В город приехал Остап Бендер - и сразу понял: дело пахнет большими деньгами и большими приключениями. Оставалось найти отца Фёдора и двенадцать стульев.',
+      'Стулья разъезжали по всей стране: один служил кафедрой, другой - просто мебелью, третий давно уехал на юг. Герои шли по следу, теряя то одно, то другое.',
+    ],
+    prince: [
+      'В шесть лет мальчик нарисовал удава, который проглотил слона. Взрослые сказали, что это шляпа, и посоветовали больше не рисовать.',
+      'В пустыне Сахара лётчик встретил маленького мальчика, который попросил нарисовать ему барашка. У мальчика были золотые волосы и очень серьёзный взгляд.',
+      'На его планете было три вулкана и одна роза. Каждое утро он чистил вулканы и поливал цветок, а вечером смотрел на закат - и однажды увидел сорок четыре заката.',
+    ],
+    express: [
+      'Поезд застрял в снегу на Балканах. Утром пассажира из первого класса нашли мёртвым в запертом купе, а поезд так и стоял посреди белого поля.',
+      'Пуаро выслушал всех. Американский торговец, русская княгиня, гувернантка, шведка, полковник из Индии - у каждого была своя история и своё алиби.',
+      'В вагоне-ресторане он разложил перед собой ювелирные украшения, платок и тросточку. Оставалось сделать один вывод - и он был невероятным.',
+    ],
+    comrades: [
+      'Работа не приносила богатства: механик Роберт чинил машины в небольшом автосервисе и вечерами возвращался в холодную комнату. Зато его ждали Отто и Готтфрид - друзья, которых он знал много лет.',
+      'Год был трудный, но они были молоды, и в их жизни ещё оставалась надежда. А потом в дверь постучала Пат - и всё стало иначе.',
+      'Они сидели за столиком в баре и говорили о том, что будет дальше. За окном был конец двадцатых, и никто не знал, что готовит следующий год.',
+    ],
+    picnic: [
+      'В Зоне лежит золотой шар, который исполняет желания. Сталкер Рэдрик Шухарт ходит туда годами, выносит артефакты и теряет самое дорогое.',
+      'Каждый рейд - шаг по минному полю: Зона меняет правила, путает направления и возвращает не всех. Рэдрик знает её как свои пять пальцев - и всё равно ошибается.',
+      'Когда впереди замаячил золотой шар, стало по-настоящему страшно: самое заветное желание может оказаться не тем, чего ты ждёшь.',
+    ],
+  };
+
   const params = new URLSearchParams(window.location.search);
   const activeId = BOOKS[params.get('id')] ? params.get('id') : 'master';
   const book = BOOKS[activeId];
@@ -99,6 +143,7 @@
   function renderBook() {
     document.title = `${book.title} – Переплёт`;
     $('#crumbTitle').textContent = `«${book.title}»`;
+    $('#readerTitle').textContent = book.title;
     $('#bookCover').appendChild(coverEl(activeId));
     $('#bookAuthor').textContent = book.author;
     $('#bookTitle').textContent = book.title;
@@ -344,6 +389,53 @@
     if (card) addToCart(card.dataset.id, 1);
   });
 
+  /* ---------- «Полистать» ---------- */
+
+  const readerLayer = $('#readerLayer');
+  const readerPanel = $('.reader', readerLayer);
+  const readerPageEl = $('#readerPage');
+  const readerCounter = $('#readerCount');
+  const readerPrev = $('#readerPrev');
+  const readerNext = $('#readerNext');
+  const readerPages = PAGES[activeId] || [];
+  let readerIdx = 0;
+  let lastFocusReader = null;
+
+  function renderReader() {
+    readerPageEl.innerHTML = '';
+    const p = document.createElement('p');
+    p.textContent = readerPages[readerIdx] || '';
+    readerPageEl.appendChild(p);
+    readerPageEl.dataset.page = String(readerIdx + 1);
+    readerCounter.textContent = `${readerIdx + 1} из ${readerPages.length}`;
+    readerPrev.disabled = readerIdx === 0;
+    readerNext.disabled = readerIdx === readerPages.length - 1;
+  }
+
+  function openReader() {
+    lastFocusReader = document.activeElement;
+    readerLayer.hidden = false;
+    document.body.style.overflow = 'hidden';
+    readerIdx = 0;
+    renderReader();
+    readerPanel.focus();
+  }
+
+  function closeReader() {
+    readerLayer.hidden = true;
+    document.body.style.overflow = layer.hidden ? '' : 'hidden';
+    if (lastFocusReader && typeof lastFocusReader.focus === 'function') lastFocusReader.focus();
+  }
+
+  $('#bookLook').addEventListener('click', openReader);
+  $$('[data-close-reader]', readerLayer).forEach((el) => el.addEventListener('click', closeReader));
+  readerPrev.addEventListener('click', () => {
+    if (readerIdx > 0) { readerIdx -= 1; renderReader(); }
+  });
+  readerNext.addEventListener('click', () => {
+    if (readerIdx < readerPages.length - 1) { readerIdx += 1; renderReader(); }
+  });
+
   /* ---------- Drawer ---------- */
 
   function openCart() {
@@ -374,7 +466,13 @@
   cartOpenBtn.addEventListener('click', openCart);
   $$('[data-close-cart]', layer).forEach((el) => el.addEventListener('click', closeCart));
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !layer.hidden) {
+    if (e.key !== 'Escape') return;
+    if (!readerLayer.hidden) {
+      e.preventDefault();
+      closeReader();
+      return;
+    }
+    if (!layer.hidden) {
       e.preventDefault();
       closeCart();
     }

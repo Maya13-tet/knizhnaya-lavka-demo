@@ -242,6 +242,25 @@
       </div>
     </section>
 
+    <section class="mood" id="mood">
+      <div class="container">
+        <div class="mood-card">
+          <div class="mood-intro">
+            <h2>Какая книга вам сейчас нужна?</h2>
+            <p>Выберите настроение - подберём одну книгу с полки и расскажем, почему именно она.</p>
+          </div>
+          <div class="mood-options" role="group" aria-label="Выберите настроение">
+            <button class="mood-btn" type="button" data-mood="laughter" aria-pressed="false">Хочу посмеяться</button>
+            <button class="mood-btn" type="button" data-mood="think" aria-pressed="false">Хочу подумать</button>
+            <button class="mood-btn" type="button" data-mood="adventure" aria-pressed="false">Хочу приключений</button>
+            <button class="mood-btn" type="button" data-mood="cozy" aria-pressed="false">Хочу тепла</button>
+            <button class="mood-btn" type="button" data-mood="mystery" aria-pressed="false">Хочу загадку</button>
+          </div>
+          <div class="mood-result" id="moodResult" hidden aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
     <section class="delivery" id="delivery">
       <div class="container">
         <div class="delivery-grid">
